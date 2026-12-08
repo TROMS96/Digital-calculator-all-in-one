@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <meta name="description" content="Advanced Scientific Calculator powered by Lex, Yacc and C.">
+    <title>LexYacc Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <div>
+                    <h2>LexYacc</h2>
+                    <span>SCIENTIFIC SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav>
+                <a class="nav-item active" href="#">⌘ <span>Calculator</span></a>
+                <a class="nav-item" href="#history">◷ <span>History</span></a>
+                <a class="nav-item" href="#tools">▦ <span>Smart Tools</span></a>
+                <a class="nav-item" href="#advanced-tools">∑ <span>Advanced Tools</span></a>
+                <a class="nav-item" href="#engineering-tools">▦ <span>Engineering Lab</span></a>
+                <a class="nav-item" href="#graph-studio">⌁ <span>Graph Studio</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="engine-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>C Engine</strong>
+                        <small>Lex & Yacc powered</small>
+                    </div>
+                </div>
+                <p>UNIVERSITY PROJECT · 2026</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">ADVANCED CALCULATION WORKSPACE</span>
+                    <h1>Scientific Calculator</h1>
+                </div>
+                <div class="connection">
+                    <span class="status-dot"></span>
+                    <span>API Connected</span>
+                </div>
+            </header>
+
+            <section class="calculator-layout">
+
+                <div class="calculator-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">LEX & YACC ENGINE</span>
+                            <h2>Scientific Console</h2>
+                        </div>
+                        <span class="engine-tag">C / FLEX / BISON</span>
+                    </div>
+
+                    <div class="display">
+                        <div class="display-top">
+                            <label for="expression">EXPRESSION</label>
+                            <div class="angle-switch">
+                                <button type="button" id="mode-deg" class="mode-btn active" data-mode="DEG">DEG</button>
+                                <button type="button" id="mode-rad" class="mode-btn" data-mode="RAD">RAD</button>
+                            </div>
+                        </div>
+
+                        <input
+                            id="expression"
+                            type="text"
+                            placeholder="Enter a scientific expression..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+
+                        <div class="result-area">
+                            <span>CALCULATED RESULT</span>
+                            <strong id="result">0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="memory-toolbar" aria-label="Calculator memory controls">
+                        <button type="button" class="memory-btn" data-memory="mc" title="Clear memory">MC</button>
+                        <button type="button" class="memory-btn" data-memory="mr" title="Recall memory">MR</button>
+                        <button type="button" class="memory-btn" data-memory="m-plus" title="Add displayed result to memory">M+</button>
+                        <button type="button" class="memory-btn" data-memory="m-minus" title="Subtract displayed result from memory">M−</button>
+                        <button type="button" class="memory-btn" data-memory="ans" title="Insert previous answer">Ans</button>
+                    </div>
+
+                    <div class="keypad scientific-keypad" id="keypad">
+
+                        <button class="key utility" data-action="clear">AC</button>
+                        <button class="key utility" data-action="backspace">⌫</button>
+                        <button class="key scientific" data-value="(">(</button>
+                        <button class="key scientific" data-value=")">)</button>
+                        <button class="key scientific" data-value="pi">π</button>
+                        <button class="key scientific" data-value="e">e</button>
+
+                        <button class="key scientific" data-value="sin(">sin</button>
+                        <button class="key scientific" data-value="cos(">cos</button>
+                        <button class="key scientific" data-value="tan(">tan</button>
+                        <button class="key scientific" data-value="asin(">sin⁻¹</button>
+                        <button class="key scientific" data-value="acos(">cos⁻¹</button>
+                        <button class="key scientific" data-value="atan(">tan⁻¹</button>
+
+                        <button class="key scientific" data-value="log(">log</button>
+                        <button class="key scientific" data-value="ln(">ln</button>
+                        <button class="key scientific" data-value="sqrt(">√</button>
+                        <button class="key scientific" data-value="abs(">abs</button>
+                        <button class="key scientific" data-value="^">xʸ</button>
+                        <button class="key scientific" data-value="^2">x²</button>
+
+                        <button class="key" data-value="7">7</button>
+                        <button class="key" data-value="8">8</button>
+                        <button class="key" data-value="9">9</button>
+                        <button class="key operator" data-value="/">÷</button>
+                        <button class="key scientific" data-value="!">x!</button>
+                        <button class="key scientific" data-value="1/(">1/x</button>
+
+                        <button class="key" data-value="4">4</button>
+                        <button class="key" data-value="5">5</button>
+                        <button class="key" data-value="6">6</button>
+                        <button class="key operator" data-value="*">×</button>
+                        <button class="key scientific" data-value="-">±</button>
+                        <button class="key scientific" data-value="^0.5">√x</button>
+
+                        <button class="key" data-value="1">1</button>
+                        <button class="key" data-value="2">2</button>
+                        <button class="key" data-value="3">3</button>
+                        <button class="key operator" data-value="-">−</button>
+                        <button class="key utility" data-value=".">.</button>
+                        <button class="key operator" data-value="+">+</button>
+
+                        <button class="key zero-key" data-value="0">0</button>
+                        <button class="key equals" data-action="calculate">CALCULATE =</button>
+
+                    </div>
+
+                    <p class="keyboard-hint">
+                        Enter to calculate · Esc to clear · Keyboard supported
+                    </p>
+
+                </div>
+
+                <aside class="info-panel">
+
+                    <div class="info-card">
+                        <span class="eyebrow">ENGINE STATUS</span>
+                        <div class="engine-status">
+                            <span class="status-dot"></span>
+                            <strong>Backend Powered</strong>
+                        </div>
+                        <p>Scientific calculations are processed by the actual C-based Lex & Yacc engine.</p>
+                    </div>
+
+                    <div class="info-card" id="history">
+                        <span class="eyebrow">RECENT HISTORY</span>
+                        <div id="history-list" class="history-list">
+                            <p class="empty-history">Your calculations will appear here.</p>
+                        </div>
+                        <div class="history-actions">
+                            <button id="export-history" class="clear-history">Export CSV</button>
+                            <button id="clear-history" class="clear-history">Clear history</button>
+                        </div>
+                    </div>
+
+                    <div class="info-card features-card">
+                        <span class="eyebrow">SCIENTIFIC FUNCTIONS</span>
+                        <p>sin · cos · tan</p>
+                        <p>asin · acos · atan</p>
+                        <p>log · ln · sqrt</p>
+                        <p>Factorial · Power · Abs</p>
+                        <p>π · e · DEG / RAD</p>
+                    </div>
+
+                </aside>
+            </section>
+
+            
+            <section class="tools-section" id="tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">EVERYDAY CALCULATION SUITE</span><h2>Smart Tools</h2></div>
+                    <span class="tools-count">6 MODULES · INSTANT RESULTS</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">♥</span><div><h3>BMI Calculator</h3><p>Body mass index estimate</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Weight (kg)<input id="bmi-weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></label>
+                            <label>Height (cm)<input id="bmi-height" type="number" min="50" max="270" step="0.1" placeholder="e.g. 170"></label>
+                        </div>
+                        <button class="tool-button" id="bmi-calculate">Calculate BMI</button>
+                        <div class="tool-result" id="bmi-result" aria-live="polite">Enter your measurements to begin.</div>
+                        <p class="tool-note">Adult screening estimate only; not a medical diagnosis.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">⇄</span><div><h3>Unit Converter</h3><p>Convert common measurement units</p></div></div>
+                        <div class="tool-fields">
+                            <label>Category<select id="convert-category"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option><option value="area">Area</option><option value="volume">Volume</option><option value="speed">Speed</option><option value="time">Time</option><option value="data">Digital storage</option></select></label>
+                            <div class="two-cols">
+                                <label>From<select id="convert-from"></select></label>
+                                <label>To<select id="convert-to"></select></label>
+                            </div>
+                            <label>Value<input id="convert-value" type="number" step="any" placeholder="Enter value"></label>
+                        </div>
+                        <div class="tool-result" id="convert-result" aria-live="polite">Your converted value will appear here.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▣</span><div><h3>Age & Date Calculator</h3><p>Calculate exact age on a selected date</p></div></div>
+                        <div class="tool-fields">
+                            <label>Date of birth<input id="age-birth" type="date"></label>
+                            <label>Calculate age on<input id="age-target" type="date"></label>
+                        </div>
+                        <button class="tool-button" id="age-calculate">Calculate Age</button>
+                        <div class="tool-result" id="age-result" aria-live="polite">Choose your dates to calculate age.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">৳</span><div><h3>Discount Calculator</h3><p>Final price and money saved</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Original price<input id="finance-price" type="number" min="0" step="any" placeholder="e.g. 2500"></label>
+                            <label>Discount (%)<input id="finance-discount" type="number" min="0" max="100" step="any" placeholder="e.g. 15"></label>
+                        </div>
+                        <button class="tool-button" id="finance-calculate">Calculate Discount</button>
+                        <div class="tool-result" id="finance-result" aria-live="polite">Enter price and discount rate.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">⚕</span><div><h3>BMR & Daily Calories</h3><p>Estimated energy needs (Mifflin–St Jeor)</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Weight (kg)<input id="bmr-weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></label>
+                            <label>Height (cm)<input id="bmr-height" type="number" min="50" max="270" step="0.1" placeholder="e.g. 170"></label>
+                            <label>Age (years)<input id="bmr-age" type="number" min="18" max="100" step="1" placeholder="e.g. 22"></label>
+                            <label>Formula setting<select id="bmr-sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+                        </div>
+                        <label class="activity-label">Activity level
+                            <select id="bmr-activity" class="activity-select">
+                                <option value="1.2">Sedentary — little/no exercise</option>
+                                <option value="1.375">Light — 1–3 days/week</option>
+                                <option value="1.55">Moderate — 3–5 days/week</option>
+                                <option value="1.725">Active — 6–7 days/week</option>
+                                <option value="1.9">Very active — intense physical work</option>
+                            </select>
+                        </label>
+                        <button class="tool-button" id="bmr-calculate">Estimate Daily Calories</button>
+                        <div class="tool-result" id="bmr-result" aria-live="polite">Enter your details for an estimate.</div>
+                        <p class="tool-note">Adult estimate only. Not a medical or dietary prescription.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▤</span><div><h3>Loan EMI Calculator</h3><p>Monthly installment and total interest</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Loan amount (৳)<input id="emi-principal" type="number" min="1" step="any" placeholder="e.g. 500000"></label>
+                            <label>Annual interest (%)<input id="emi-rate" type="number" min="0" max="100" step="any" placeholder="e.g. 9"></label>
+                            <label>Loan term (years)<input id="emi-years" type="number" min="0.1" max="100" step="any" placeholder="e.g. 5"></label>
+                        </div>
+                        <button class="tool-button" id="emi-calculate">Calculate EMI</button>
+                        <div class="tool-result" id="emi-result" aria-live="polite">Enter loan details to calculate EMI.</div>
+                        <p class="tool-note">Estimate excludes fees, insurance and lender-specific charges.</p>
+                    </article>
+                </div>
+            </section>
+
+
+            <section class="tools-section advanced-section" id="advanced-tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">MATHEMATICS & SCIENCE LAB</span><h2>Advanced Tools</h2></div>
+                    <span class="tools-count">4 ADVANCED MODULES</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">Σ</span><div><h3>Statistics Calculator</h3><p>Descriptive statistics for a data set</p></div></div>
+                        <div class="tool-fields">
+                            <label>Numbers (comma, space or newline separated)
+                                <textarea id="stats-values" rows="4" placeholder="12, 15, 18, 18, 22, 25"></textarea>
+                            </label>
+                        </div>
+                        <button class="tool-button" id="stats-calculate">Analyze Data</button>
+                        <div class="tool-result advanced-result" id="stats-result" aria-live="polite">Enter at least one valid number.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">x²</span><div><h3>Equation Solver</h3><p>Linear and quadratic equations: ax² + bx + c = 0</p></div></div>
+                        <div class="tool-fields three-cols">
+                            <label>Coefficient a<input id="equation-a" type="number" step="any" value="1"></label>
+                            <label>Coefficient b<input id="equation-b" type="number" step="any" value="-5"></label>
+                            <label>Coefficient c<input id="equation-c" type="number" step="any" value="6"></label>
+                        </div>
+                        <button class="tool-button" id="equation-solve">Solve Equation</button>
+                        <div class="tool-result advanced-result" id="equation-result" aria-live="polite">Enter coefficients to solve the equation.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">01</span><div><h3>Number System Converter</h3><p>Convert integers between common bases</p></div></div>
+                        <div class="tool-fields">
+                            <label>Value<input id="base-value" type="text" value="255" placeholder="Enter an integer"></label>
+                            <div class="two-cols">
+                                <label>From<select id="base-from"><option value="10">Decimal</option><option value="2">Binary</option><option value="8">Octal</option><option value="16">Hexadecimal</option></select></label>
+                                <label>To<select id="base-to"><option value="2">Binary</option><option value="10">Decimal</option><option value="8">Octal</option><option value="16">Hexadecimal</option></select></label>
+                            </div>
+                        </div>
+                        <button class="tool-button" id="base-convert">Convert Number</button>
+                        <div class="tool-result advanced-result" id="base-result" aria-live="polite">Converted value will appear here.</div>
+                    </article>
+                    <article class="tool-card constants-card">
+                        <div class="tool-title"><span class="tool-icon">c</span><div><h3>Scientific Constants</h3><p>CODATA / defined physical constants</p></div></div>
+                        <div class="constant-list">
+                            <button type="button" class="constant-row" data-constant="3.141592653589793"><span><strong>π</strong><small>Pi</small></span><code>3.141592653589793</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="2.718281828459045"><span><strong>e</strong><small>Euler's number</small></span><code>2.718281828459045</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="299792458"><span><strong>c</strong><small>Speed of light (m/s)</small></span><code>299792458</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="0.000000000066743"><span><strong>G</strong><small>Gravitational constant</small></span><code>0.000000000066743</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="0.000000000000000000000000000000000662607015"><span><strong>h</strong><small>Planck constant (J·s)</small></span><code>0.000000000000000000000000000000000662607015</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="602214076000000000000000"><span><strong>Nₐ</strong><small>Avogadro constant (mol⁻¹)</small></span><code>602214076000000000000000</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="0.0000000000000000001602176634"><span><strong>e</strong><small>Elementary charge (C)</small></span><code>0.0000000000000000001602176634</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="0.00000000000000000000001380649"><span><strong>kB</strong><small>Boltzmann constant (J/K)</small></span><code>0.00000000000000000000001380649</code><em>Insert</em></button>
+                        </div>
+                        <p class="tool-note">Select a row to insert its numeric value into the scientific expression.</p>
+                    </article>
+                </div>
+            </section>
+
+
+            <section class="tools-section advanced-section" id="engineering-tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">ENGINEERING & HIGHER MATHEMATICS</span><h2>Engineering Lab</h2></div>
+                    <span class="tools-count">3 NEW MODULES</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▦</span><div><h3>Matrix Calculator</h3><p>Matrix operations up to 5 × 5</p></div></div>
+                        <div class="tool-fields matrix-fields">
+                            <label>Matrix A <textarea id="matrix-a" rows="3" placeholder="1, 2&#10;3, 4">1, 2
+3, 4</textarea></label>
+                            <label>Matrix B <textarea id="matrix-b" rows="3" placeholder="5, 6&#10;7, 8">5, 6
+7, 8</textarea></label>
+                            <label>Operation<select id="matrix-operation">
+                                <option value="add">A + B (Addition)</option>
+                                <option value="subtract">A − B (Subtraction)</option>
+                                <option value="multiply">A × B (Multiplication)</option>
+                                <option value="determinant">Determinant of A</option>
+                                <option value="inverse">Inverse of A</option>
+                                <option value="transpose">Transpose of A</option>
+                            </select></label>
+                        </div>
+                        <button class="tool-button" id="matrix-calculate">Calculate Matrix</button>
+                        <pre class="tool-result advanced-result matrix-result" id="matrix-result" aria-live="polite">Enter matrix values, one row per line.</pre>
+                        <p class="tool-note">Use commas or spaces between values and new lines between rows. Matrices are limited to 5 × 5.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">a+bi</span><div><h3>Complex Number Calculator</h3><p>Arithmetic with real and imaginary parts</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Real part (A)<input id="complex-ar" type="number" step="any" value="3"></label>
+                            <label>Imaginary part (A)<input id="complex-ai" type="number" step="any" value="2"></label>
+                            <label>Real part (B)<input id="complex-br" type="number" step="any" value="1"></label>
+                            <label>Imaginary part (B)<input id="complex-bi" type="number" step="any" value="4"></label>
+                            <label>Operation<select id="complex-operation">
+                                <option value="add">Addition (A + B)</option>
+                                <option value="subtract">Subtraction (A − B)</option>
+                                <option value="multiply">Multiplication (A × B)</option>
+                                <option value="divide">Division (A ÷ B)</option>
+                                <option value="conjugate">Conjugate of A</option>
+                                <option value="modulus">Modulus of A</option>
+                            </select></label>
+                        </div>
+                        <button class="tool-button" id="complex-calculate">Calculate Complex</button>
+                        <div class="tool-result advanced-result" id="complex-result" aria-live="polite">Result will appear here.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">ƒ(x)</span><div><h3>Polynomial Solver</h3><p>Find roots of linear, quadratic and cubic polynomials</p></div></div>
+                        <div class="tool-fields four-cols">
+                            <label>x³ coefficient (a)<input id="poly-a" type="number" step="any" value="1"></label>
+                            <label>x² coefficient (b)<input id="poly-b" type="number" step="any" value="-6"></label>
+                            <label>x coefficient (c)<input id="poly-c" type="number" step="any" value="11"></label>
+                            <label>Constant (d)<input id="poly-d" type="number" step="any" value="-6"></label>
+                        </div>
+                        <button class="tool-button" id="polynomial-solve">Find Polynomial Roots</button>
+                        <div class="tool-result advanced-result" id="polynomial-result" aria-live="polite">Enter coefficients for ax³ + bx² + cx + d = 0.</div>
+                        <p class="tool-note">Supports degree 1–3, including complex roots. Numerical solver uses iterative approximation.</p>
+                    </article>
+                </div>
+            </section>
+
+
+            <section class="tools-section graph-section" id="graph-studio">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">VISUAL MATHEMATICS WORKSPACE</span><h2>Graph Studio</h2></div>
+                    <span class="tools-count">FUNCTION PLOTTER · DATA VISUALIZER</span>
+                </div>
+                <div class="graph-layout">
+                    <div class="tool-card graph-controls">
+                        <div class="tool-title"><span class="tool-icon">ƒ</span><div><h3>Function Plotter</h3><p>Plot multiple expressions on one coordinate plane</p></div></div>
+                        <label class="graph-label">Graph mode
+                            <select id="graph-mode" class="graph-input">
+                                <option value="cartesian">Cartesian · y = f(x)</option>
+                                <option value="polar">Polar · r = f(θ)</option>
+                                <option value="parametric">Parametric · x(t), y(t)</option>
+                            </select>
+                        </label>
+                        <div id="cartesian-fields" class="graph-mode-fields">
+                            <label class="graph-label">Functions (one per line)
+                                <textarea id="graph-functions" rows="4" class="graph-input" spellcheck="false">x^2
+sin(x)</textarea>
+                            </label>
+                            <p class="tool-note">Examples: x^2, sin(x), cos(2*x), 1/x. Use * for multiplication.</p>
+                        </div>
+                        <div id="polar-fields" class="graph-mode-fields" hidden>
+                            <label class="graph-label">Polar functions r(θ), one per line
+                                <textarea id="polar-functions" rows="3" class="graph-input" spellcheck="false">2*cos(3*theta)</textarea>
+                            </label>
+                            <p class="tool-note">Angles are in radians. Example: 2*cos(3*theta), theta/2.</p>
+                        </div>
+                        <div id="parametric-fields" class="graph-mode-fields" hidden>
+                            <label class="graph-label">x(t) <input id="param-x" class="graph-input" value="cos(t)" spellcheck="false"></label>
+                            <label class="graph-label">y(t) <input id="param-y" class="graph-input" value="sin(t)" spellcheck="false"></label>
+                            <p class="tool-note">Example: x(t)=cos(t), y(t)=sin(t) draws a circle.</p>
+                        </div>
+                        <div class="two-cols graph-range">
+                            <label class="graph-label">Range start<input id="graph-min" class="graph-input" type="number" value="-10" step="any"></label>
+                            <label class="graph-label">Range end<input id="graph-max" class="graph-input" type="number" value="10" step="any"></label>
+                        </div>
+                        <button class="tool-button" id="graph-plot">Plot Graph</button>
+                        <button class="graph-secondary" id="graph-reset" type="button">Reset view</button>
+                    </div>
+                    <div class="tool-card graph-canvas-card">
+                        <div class="graph-canvas-heading"><strong>LIVE PLOT</strong><span id="graph-status">Ready to plot</span></div>
+                        <div id="graph-canvas" role="img" aria-label="Interactive mathematical graph"><p class="graph-placeholder">Enter a function and select Plot Graph to begin.</p></div>
+                        <div class="graph-actions">
+                            <button type="button" class="graph-secondary" id="graph-download">Download PNG</button>
+                            <button type="button" class="graph-secondary" id="graph-export">Export plotted data CSV</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="graph-data-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▤</span><div><h3>Data → Graph Converter</h3><p>Paste X,Y pairs or CSV rows</p></div></div>
+                        <label class="graph-label">Data (two columns: X,Y)
+                            <textarea id="graph-data" class="graph-input" rows="5" spellcheck="false" placeholder="0, 2&#10;1, 4&#10;2, 6&#10;3, 8">0, 2
+1, 4
+2, 6
+3, 8</textarea>
+                        </label>
+                        <div class="two-cols">
+                            <label class="graph-label">Chart type<select id="data-chart-type" class="graph-input"><option value="scatter">Scatter</option><option value="line">Line</option><option value="bar">Bar</option></select></label>
+                            <label class="graph-label">Series name<input id="data-series-name" class="graph-input" value="Dataset"></label>
+                        </div>
+                        <button class="tool-button" id="graph-convert">Convert Data to Graph</button>
+                        <p class="tool-note">CSV headers are optional. Each row must contain two numeric values.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">∂</span><div><h3>Function Analysis</h3><p>Numerical value, derivative and slope</p></div></div>
+                        <label class="graph-label">Function f(x)<input id="analysis-function" class="graph-input" value="x^3 - 2*x" spellcheck="false"></label>
+                        <label class="graph-label">Evaluate at x<input id="analysis-x" class="graph-input" type="number" step="any" value="2"></label>
+                        <button class="tool-button" id="graph-analyze">Analyze Function</button>
+                        <div class="tool-result advanced-result" id="graph-analysis-result" aria-live="polite">Enter a function and x-value.</div>
+                        <p class="tool-note">Derivative is symbolic via Math.js; displayed slope is evaluated at the selected x.</p>
+                    </article>
+                </div>
+            </section>
+
+<footer>
+                <span>LexYacc Scientific Calculator</span>
+                <span>Powered by C · Flex · Bison</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+    <script src="script.js"></script>
+    <script src="tools.js"></script>
+    <script src="advanced-tools.js"></script>
+    <script src="engineering-tools.js"></script>
+    <script src="graph-studio.js"></script>
+</body>
+</html>

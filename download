@@ -1,0 +1,16 @@
+# Windows executable
+calculator.exe
+
+# Temporary files
+*.o
+*.tmp
+
+# Build artifacts
+*.exe
+
+# Operating system files
+.DS_Store
+Thumbs.db
+calc.tab.c
+calc.tab.h
+lex.yy.c
